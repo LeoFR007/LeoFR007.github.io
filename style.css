@@ -591,6 +591,11 @@ main:focus {
   stroke-width: 1.5;
 }
 
+/* min-width: 0 impede que a largura intrínseca da foto alargue a grade no celular. */
+.hero-grid > * {
+  min-width: 0;
+}
+
 .hero-grid {
   position: relative;
   display: grid;

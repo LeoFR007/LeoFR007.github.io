@@ -16,9 +16,9 @@ const CONFIG = {
   // Foto profissional. Ex.: "assets/foto.jpg" (caminho relativo, sem "/" no início).
   // Informe a largura e a altura reais da imagem, em pixels.
   photo: {
-    src: '',
-    width: 480,
-    height: 480,
+    src: 'assets/foto-leonardo.webp',
+    width: 600,
+    height: 600,
   },
 
   // Currículo em PDF. Ex.: "assets/curriculo.pdf"
@@ -229,12 +229,13 @@ function initPhoto() {
   });
 
   // Se o arquivo não existir, mantém o espaço reservado em vez de mostrar uma imagem quebrada.
+  // O placeholder é um <svg>: elementos SVG não têm a propriedade .hidden, então usamos o atributo.
   img.addEventListener('error', () => {
     img.remove();
-    if (placeholder) placeholder.hidden = false;
+    placeholder?.removeAttribute('hidden');
   });
 
-  if (placeholder) placeholder.hidden = true;
+  placeholder?.setAttribute('hidden', '');
   slot.prepend(img);
 }
 
