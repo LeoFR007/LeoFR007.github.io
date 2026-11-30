@@ -22,7 +22,7 @@ const CONFIG = {
   },
 
   // Currículo em PDF. Ex.: "assets/curriculo.pdf"
-  resume: '',
+  resume: 'assets/curriculo-leonardo-fin-rodrigues.pdf',
 
   contact: {
     linkedin: 'https://www.linkedin.com/in/leonardo-rodrigues007/', // Ex.: "https://www.linkedin.com/in/seu-perfil/"
@@ -32,6 +32,7 @@ const CONFIG = {
 
   // Links de comprovação (URL https ou arquivo em assets/). Vazio = sem link.
   certificationLinks: {
+    'smart-talent': '',
     'ciberseguranca-senai': '',
     'iot-senai': '',
     'mecanica-automotiva': '',
@@ -40,10 +41,11 @@ const CONFIG = {
   // Datas dos marcos da formação: "AAAA" ou "AAAA-MM".
   // Quando TODOS tiverem data, a lista passa a ser ordenada cronologicamente.
   milestones: {
-    'mecanica-automotiva': '',
-    'cursos-senai': '',
-    pucrs: '',
-    projetos: '',
+    'cursos-senai': '2022',
+    'mecanica-automotiva': '2023',
+    pucrs: '', // PERSONALIZAR: ano de ingresso (com ele, a lista fica em ordem cronológica)
+    projetos: '2026',
+    'smart-talent': '2026',
   },
 
   github: {
@@ -51,6 +53,9 @@ const CONFIG = {
     // Repositórios em destaque, na ordem desejada. Têm prioridade sobre a seleção automática.
     featured: [], // Ex.: ["estacao-meteorologica-esp32", "braco-robotico"]
     autoSelect: true, // Sem destaques: mostra os repositórios atualizados mais recentemente.
+    // Repositórios que não entram na lista automática: os que já têm card em "Projetos em destaque"
+    // e os que não representam o perfil técnico.
+    exclude: ['PUGCS', 'war', 'Cubo_Magico_C', 'aluguel'],
     limit: 6,
     cacheMinutes: 60,
   },
@@ -245,10 +250,9 @@ function initResume() {
 
   const link = el('a', {
     className: 'btn btn-secondary',
-    attrs: { href, type: 'application/pdf', target: '_blank', rel: 'noopener' },
+    attrs: { href, type: 'application/pdf', download: '' },
   });
-  link.append(icon('i-file'), document.createTextNode('Ver currículo (PDF)'));
-  link.append(el('span', { className: 'visually-hidden', text: ' (abre em nova aba)' }));
+  link.append(icon('i-download'), document.createTextNode('Baixar currículo (PDF)'));
   slot.replaceChildren(link);
 }
 
@@ -474,7 +478,7 @@ async function loadRepos(username) {
 }
 
 function selectRepos(repos) {
-  const { featured, autoSelect, limit } = CONFIG.github;
+  const { featured, autoSelect, limit, exclude } = CONFIG.github;
   const featuredNames = (Array.isArray(featured) ? featured : [])
     .filter(isConfigured)
     .map((name) => name.trim().toLowerCase());
@@ -492,14 +496,16 @@ function selectRepos(repos) {
   const max = Math.max(1, Number(limit) || 6);
   // O repositório com o mesmo nome do usuário é o README do perfil, não um projeto.
   const profileRepo = String(CONFIG.github.username).trim().toLowerCase();
+  const excluded = new Set((Array.isArray(exclude) ? exclude : []).filter(isConfigured).map((name) => name.trim().toLowerCase()));
   const items = repos
     .filter((repo) => !repo.fork && !repo.archived && repo.name.toLowerCase() !== profileRepo)
+    .filter((repo) => !excluded.has(repo.name.toLowerCase()))
     .sort((a, b) => b.pushedAt.localeCompare(a.pushedAt))
     .slice(0, max);
 
   return {
     items,
-    criteria: `Seleção automática: até ${max} repositórios públicos próprios (sem forks, arquivados e o README do perfil), ordenados pela atualização mais recente.`,
+    criteria: `Outros repositórios públicos, além dos projetos em destaque, ordenados pela atualização mais recente (até ${max}, sem forks e arquivados).`,
   };
 }
 
@@ -557,7 +563,7 @@ async function initGitHub() {
       externalLink(`https://github.com/${user}`, `Ver perfil completo no GitHub (@${user})`, { className: 'text-link', iconId: 'i-branch' }),
     );
   }
-  if (criteriaNode) criteriaNode.textContent = 'Repositórios públicos obtidos da API do GitHub.';
+  if (criteriaNode) criteriaNode.textContent = 'Outros repositórios públicos obtidos da API do GitHub.';
 
   setStatus(statusNode, 'Carregando repositórios públicos…', 'loading');
   list.setAttribute('aria-busy', 'true');
@@ -570,7 +576,8 @@ async function initGitHub() {
     list.replaceChildren(...items.map(buildRepoCard));
 
     if (items.length === 0) {
-      setStatus(statusNode, 'Nenhum repositório público para exibir no momento.', 'empty');
+      if (criteriaNode) criteriaNode.textContent = 'Os demais repositórios públicos estão no meu perfil do GitHub.';
+      setStatus(statusNode, '');
     } else if (stale) {
       setStatus(statusNode, `Exibindo dados salvos em ${new Date(savedAt).toLocaleString('pt-BR')}, pois a atualização não foi possível agora.`, 'info');
     } else {

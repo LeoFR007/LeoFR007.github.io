@@ -802,7 +802,7 @@ main:focus {
 .skill-grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 12.5rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 17rem), 1fr));
 }
 
 /* ---------- Formação ---------- */
@@ -810,7 +810,7 @@ main:focus {
 .edu-grid {
   display: grid;
   gap: var(--space-4);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
 }
 
 .edu-card {
@@ -868,74 +868,95 @@ main:focus {
 
 /* ---------- Projetos ---------- */
 
-.project-grid {
+.project-list {
   display: grid;
-  gap: var(--space-5);
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 20rem), 1fr));
+  gap: var(--space-6);
 }
 
-.project-card {
-  display: flex;
-  flex-direction: column;
+.project-case {
+  display: grid;
   padding: 0;
   overflow: hidden;
 }
 
-.project-art {
-  aspect-ratio: 5 / 3;
-  padding: var(--space-4);
+.project-media {
+  margin: 0;
+  background: var(--color-bg-alt);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.project-media {
+  display: grid;
+  align-content: center;
+}
+
+.project-media img {
+  width: 100%;
+  height: auto;
+}
+
+.project-media--art {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 16 / 10;
+  padding: var(--space-5);
   background:
     linear-gradient(var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
     linear-gradient(90deg, var(--grid-line) 1px, transparent 1px) 0 0 / 20px 20px,
     var(--color-bg-alt);
-  border-bottom: 1px solid var(--color-border);
 }
 
-.project-art svg {
+.project-media--art svg {
   width: 100%;
-  height: 100%;
+  max-width: 22rem;
   fill: none;
-  stroke: rgba(34, 211, 238, 0.7);
+  stroke: rgba(34, 211, 238, 0.75);
   stroke-width: 2;
   stroke-linecap: round;
   stroke-linejoin: round;
-  transition: transform 300ms ease;
 }
 
-.project-art .art-fill {
+.project-media--art .art-fill {
   fill: rgba(34, 211, 238, 0.08);
 }
 
-.project-art .art-dot {
-  fill: var(--color-signal);
-  stroke: none;
+.project-media--art .art-horizon {
+  stroke: var(--color-signal);
 }
 
-.project-card:hover .project-art svg,
-.project-card:focus-within .project-art svg {
-  transform: scale(1.03);
+.project-media--art .art-dot {
+  fill: var(--color-signal);
+  stroke: none;
 }
 
 .project-body {
   display: flex;
   flex-direction: column;
   gap: var(--space-3);
-  flex: 1;
   padding: var(--space-5);
 }
 
-.project-body .badge {
-  align-self: flex-start;
+.project-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
 .project-body h3 {
   font-size: var(--fs-lg);
 }
 
-.project-details dt {
+.project-summary {
+  color: var(--color-text);
+  font-size: var(--fs-md);
+}
+
+.project-details dt,
+.project-subtitle {
   margin-top: var(--space-3);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
+  font-weight: 600;
   color: var(--color-accent);
   text-transform: uppercase;
   letter-spacing: 0.08em;
@@ -944,19 +965,216 @@ main:focus {
 .project-details dd {
   margin-top: var(--space-1);
   color: var(--color-text-muted);
-  font-size: var(--fs-sm);
+}
+
+.check-list {
+  display: grid;
+  gap: var(--space-2);
+  margin-top: var(--space-1);
+}
+
+.check-list li {
+  position: relative;
+  padding-left: 1.6rem;
+  color: var(--color-text-muted);
+}
+
+/* Marcador de "check" desenhado em CSS para não depender de ícones extras. */
+.check-list li::before {
+  content: "";
+  position: absolute;
+  left: 0.2rem;
+  top: 0.45em;
+  width: 0.55rem;
+  height: 0.3rem;
+  border-left: 2px solid var(--color-signal);
+  border-bottom: 2px solid var(--color-signal);
+  transform: rotate(-45deg);
+}
+
+.project-more {
+  margin-top: var(--space-2);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: rgba(7, 13, 26, 0.45);
+}
+
+.project-more summary {
+  display: flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  padding: 0 var(--space-4);
+  font-weight: 600;
+  color: var(--color-heading);
+  cursor: pointer;
+  list-style: none;
+}
+
+.project-more summary::-webkit-details-marker {
+  display: none;
+}
+
+.project-more summary::before {
+  content: "";
+  width: 0.5rem;
+  height: 0.5rem;
+  border-right: 2px solid var(--color-accent);
+  border-bottom: 2px solid var(--color-accent);
+  transform: rotate(-45deg);
+  transition: transform var(--transition);
+}
+
+.project-more[open] summary::before {
+  transform: rotate(45deg);
+}
+
+.project-more summary:hover {
+  color: var(--color-accent-strong);
+}
+
+.project-more-body {
+  display: grid;
+  gap: var(--space-3);
+  padding: 0 var(--space-4) var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.project-more-body ul {
+  display: grid;
+  gap: var(--space-2);
+  padding-left: 1.2rem;
+  list-style: disc;
+}
+
+code {
+  font-family: var(--font-mono);
+  font-size: 0.9em;
+  padding: 0.1em 0.35em;
+  color: var(--color-accent-strong);
+  background: rgba(34, 211, 238, 0.08);
+  border-radius: 4px;
 }
 
 .tech-label {
-  margin-top: auto;
-  padding-top: var(--space-3);
+  margin-top: var(--space-2);
   font-family: var(--font-mono);
   font-size: var(--fs-xs);
   color: var(--color-text-muted);
 }
 
-.project-links:empty {
-  display: none;
+.project-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
+
+@media (min-width: 60em) {
+  .project-case {
+    grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr);
+  }
+
+  .project-media {
+    border-bottom: 0;
+    border-right: 1px solid var(--color-border);
+  }
+
+  .project-media--art {
+    aspect-ratio: auto;
+  }
+
+  .project-body {
+    padding: var(--space-6);
+  }
+
+  /* Card com captura de tela: imagem em largura total no topo, texto abaixo. */
+  .project-case--wide {
+    grid-template-columns: 1fr;
+  }
+
+  .project-case--wide .project-media {
+    border-right: 0;
+    border-bottom: 1px solid var(--color-border);
+  }
+
+  .project-case--wide .project-media img {
+    max-height: 30rem;
+    object-fit: cover;
+    object-position: center top;
+  }
+}
+
+.more-repos {
+  margin-top: var(--space-7);
+  padding-top: var(--space-6);
+  border-top: 1px dashed var(--color-border);
+}
+
+.more-repos-title {
+  font-size: var(--fs-lg);
+}
+
+.more-repos .section-lead {
+  margin-top: var(--space-2);
+  margin-bottom: var(--space-4);
+  font-size: var(--fs-base);
+}
+
+/* ---------- Habilidades: evidência e hero ---------- */
+
+.skill-evidence {
+  margin-top: var(--space-4);
+  padding-top: var(--space-3);
+  border-top: 1px dashed var(--color-border);
+  font-family: var(--font-mono);
+  font-size: var(--fs-xs);
+  color: var(--color-text-muted);
+}
+
+.skill-card {
+  display: flex;
+  flex-direction: column;
+}
+
+.skill-card .skill-evidence {
+  margin-top: auto;
+}
+
+.skill-card .tag-list {
+  margin-bottom: var(--space-4);
+}
+
+.hero-social {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-5);
+  margin-top: var(--space-5);
+}
+
+.hero-social a {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-height: 44px;
+  color: var(--color-text);
+  font-weight: 500;
+  text-decoration: none;
+}
+
+.hero-social a .icon {
+  color: var(--color-accent);
+}
+
+.hero-social a:hover,
+.hero-social a:focus-visible {
+  color: var(--color-accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.25em;
+}
+
+.footer-built a {
+  color: var(--color-text-muted);
 }
 
 /* ---------- Trajetória ---------- */
@@ -1239,7 +1457,6 @@ main:focus {
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .skill-card:hover,
   .edu-card:hover,
-  .project-card:hover,
   .repo-card:hover {
     transform: translateY(-3px);
   }

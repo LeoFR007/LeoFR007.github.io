@@ -1,22 +1,24 @@
-# Portfólio — Engenharia de Computação
+# Portfólio — Leonardo Fin Rodrigues
 
-Portfólio pessoal estático feito com **HTML5, CSS3 e JavaScript puro**, pronto para o GitHub Pages.
+Portfólio pessoal estático feito com **HTML5, CSS3 e JavaScript puro**, publicado no GitHub Pages:
+**https://leofr007.github.io/**
+
 Não usa backend, frameworks, bibliotecas, npm nem etapa de build.
 
 ```
 .
-├── index.html        # Estrutura e todo o conteúdo textual
-├── style.css         # Estilos (variáveis de cor, tipografia e espaçamento em :root)
-├── script.js         # Menu, dados configuráveis (CONFIG), GitHub e animações
+├── index.html                       # Estrutura e todo o conteúdo textual
+├── style.css                        # Estilos (variáveis de cor, tipografia e espaçamento em :root)
+├── script.js                        # Menu, dados configuráveis (CONFIG), GitHub e animações
 ├── assets/
-│   └── favicon.svg   # Ícone do site
+│   ├── favicon.svg                  # Ícone do site
+│   ├── og-image.png                 # Imagem de compartilhamento (LinkedIn, WhatsApp...)
+│   ├── curriculo-leonardo-fin-rodrigues.pdf   # Currículo público (sem telefone e sem foto)
+│   └── projetos/war-interface.webp  # Captura de tela do jogo WAR
 └── README.md
 ```
 
 ## Visualizar localmente
-
-Abrir o `index.html` direto no navegador funciona. Para reproduzir o comportamento do GitHub Pages
-(e da API do GitHub), prefira um servidor local simples:
 
 ```bash
 python3 -m http.server 8000
@@ -24,146 +26,82 @@ python3 -m http.server 8000
 
 Depois acesse `http://localhost:8000`.
 
-## Onde alterar os dados pessoais
+## Onde alterar o conteúdo
 
 | O quê | Onde |
 |---|---|
-| Nome | `index.html` — busque por `Seu Nome` (título da aba, Open Graph, cabeçalho, hero e rodapé) |
-| Instituição da Mecânica Automotiva | `index.html` — busque por `Instituição a informar` |
+| Textos (hero, sobre, habilidades, projetos, formação) | `index.html` |
+| Título, descrição e Open Graph (SEO) | `<head>` do `index.html` |
 | Foto, currículo, LinkedIn, e-mail, WhatsApp, GitHub | bloco `CONFIG` no topo do `script.js` |
 | Links de comprovação das certificações | `CONFIG.certificationLinks` |
-| Datas dos marcos da formação | `CONFIG.milestones` |
-| Textos (sobre, competências, projetos) | diretamente no `index.html` |
+| Datas dos marcos da formação | `CONFIG.milestones` (falta o ano de ingresso na PUCRS) |
 | Cores e fontes | variáveis em `:root` no `style.css` |
 
-Os comentários `PERSONALIZAR` no HTML marcam os pontos de edição.
-Campos vazios (`''`) no `CONFIG` são tratados como “não informado” e **não aparecem** na página.
+Campos vazios (`''`) no `CONFIG` são tratados como "não informado" e não aparecem na página.
 
-### Contato
+## Projetos
 
-```js
-contact: {
-  linkedin: 'https://www.linkedin.com/in/seu-perfil/',
-  email: 'voce@exemplo.com',
-  whatsapp: '+55 51 99999-9999', // código do país + DDD; o script remove espaços e símbolos
-},
-```
+Os projetos em destaque são cards `<article class="project-case">` em `index.html`, na ordem de relevância.
+Para adicionar um projeto, copie um card inteiro e ajuste:
 
-O WhatsApp vira um link `https://wa.me/5551999999999`. O e-mail vira `mailto:`.
-O link do GitHub é gerado a partir de `CONFIG.github.username`.
+- selos (`project-meta`), título, resumo, **Problema** e **O que eu desenvolvi**;
+- **Principais funcionalidades** (`check-list`) e o bloco recolhível **Arquitetura e desafios técnicos**;
+- tecnologias e o botão **Ver repositório** (e, se houver, um segundo botão para a demonstração).
 
-> Os links de contato são inseridos pelo JavaScript. Sem JavaScript, a seção mostra um aviso.
+Imagem real: coloque em `assets/projetos/` (prefira `.webp` com até ~1000 px de largura) e use
+`<img src="assets/projetos/arquivo.webp" alt="Descrição" width="960" height="573" loading="lazy">`.
+Com captura de tela, adicione a classe `project-case--wide` ao card para a imagem ocupar a largura toda.
 
-## Foto e currículo
+## Seção "Mais no GitHub"
 
-1. Coloque os arquivos em `assets/` usando nomes sem acentos e sem espaços, por exemplo `assets/foto.jpg` e `assets/curriculo.pdf`.
-2. No `script.js`:
-
-```js
-photo: { src: 'assets/foto.jpg', width: 600, height: 600 }, // dimensões reais da imagem
-resume: 'assets/curriculo.pdf',
-```
-
-- Prefira uma foto quadrada, entre 400 e 800 px, em JPG ou WebP, com menos de ~150 KB.
-- Enquanto `resume` estiver vazio, o hero exibe “Currículo em PDF disponível em breve” em vez de um botão.
-- Se o arquivo da foto não for encontrado, o espaço reservado continua aparecendo (sem imagem quebrada).
-- Use sempre caminhos relativos (`assets/...`), nunca começando com `/`.
-
-## Substituir projetos demonstrativos por reais
-
-Os cinco projetos atuais estão marcados como **“Ideia de projeto”**. Para cada projeto real, no `index.html`:
-
-1. Troque o texto do selo `<span class="badge">Ideia de projeto</span>` por `Em desenvolvimento` ou `Concluído`
-   e adicione a classe `badge--signal` (ex.: `<span class="badge badge--signal">Concluído</span>`).
-2. Troque `Tecnologias sugeridas` por `Tecnologias utilizadas` e ajuste as etiquetas.
-3. Reescreva *Problema* e *Proposta* com o que foi de fato feito (você pode renomear “Proposta” para “Solução”).
-4. Dentro de `<footer class="project-links"></footer>`, adicione o link do repositório:
-
-```html
-<a class="text-link" href="https://github.com/SEU-USUARIO/SEU-REPOSITORIO" target="_blank" rel="noopener noreferrer">Ver repositório</a>
-```
-
-5. Opcional: troque o SVG da ilustração por uma imagem real, com dimensões e lazy loading:
-
-```html
-<img src="assets/projetos/estacao.webp" alt="Estação meteorológica montada em protoboard" width="640" height="384" loading="lazy">
-```
-
-Remova os cards que não pretende desenvolver e, quando todos forem reais, ajuste o parágrafo de introdução da seção.
-
-## Seção GitHub
+Lista automaticamente os outros repositórios públicos, usando a API pública do GitHub (sem token):
 
 ```js
 github: {
-  username: 'seu-usuario',
-  featured: ['estacao-meteorologica-esp32', 'braco-robotico'], // opcional, na ordem desejada
+  username: 'LeoFR007',
+  featured: [],                                   // lista manual (tem prioridade)
   autoSelect: true,
+  exclude: ['PUGCS', 'war', 'Cubo_Magico_C', 'aluguel'], // já em destaque ou fora do perfil técnico
   limit: 6,
   cacheMinutes: 60,
 },
 ```
 
-- **Sem `username`:** nenhuma requisição é feita e a seção exibe uma mensagem neutra.
-- **Com `featured`:** apenas esses repositórios aparecem, na ordem da lista (prioridade sobre a seleção automática).
-- **Sem `featured` e com `autoSelect: true`:** mostra até `limit` repositórios públicos próprios, sem forks e arquivados,
-  ordenados pela atualização mais recente. O critério aparece escrito na página.
-- Usa a API pública (`api.github.com`) **sem token** — não adicione tokens ao código.
-  O limite anônimo é de 60 requisições por hora por IP; por isso a resposta fica em cache no `localStorage`
-  pelo tempo de `cacheMinutes`. Se a API falhar, o cache vencido é usado (com aviso) ou uma mensagem de erro é exibida
-  junto do link para o perfil.
+Ao criar um card para um repositório novo, acrescente o nome dele em `exclude` para não aparecer duas vezes.
+A resposta da API fica em cache no `localStorage`; se a API falhar, o link para o perfil continua visível.
 
-## Datas da trajetória
+## Currículo
+
+O botão "Baixar currículo (PDF)" usa `CONFIG.resume`. O PDF publicado é uma **versão pública**:
+sem telefone, sem foto e sem dados pendentes. Para atualizar, substitua o arquivo em `assets/`
+mantendo o mesmo nome. Nunca publique CPF, RG, endereço ou data de nascimento.
+
+## Foto
+
+Coloque a foto em `assets/` (sem acentos ou espaços no nome) e preencha `CONFIG.photo`:
 
 ```js
-milestones: {
-  'mecanica-automotiva': '2022',
-  'cursos-senai': '2023-07',
-  pucrs: '2024-03',
-  projetos: '2024',
-},
+photo: { src: 'assets/foto.jpg', width: 600, height: 600 },
 ```
 
-Formato `AAAA` ou `AAAA-MM`. As datas aparecem nos itens preenchidos; a lista só é reordenada
-cronologicamente quando **todas** as datas forem informadas. Também é possível reordenar os `<li>` à mão no HTML.
+Sem foto, o hero mostra um espaço reservado neutro.
 
-## Publicar no GitHub Pages
+## Publicar
 
-1. Crie um repositório público no GitHub (ex.: `portfolio`), ou `seu-usuario.github.io` para publicar na raiz do domínio.
-2. Envie os arquivos para a branch `main`:
+O site é publicado pelo GitHub Pages a partir da branch `main`, pasta raiz:
 
 ```bash
-git init
-git add .
-git commit -m "Primeira versão do portfólio"
-git branch -M main
-git remote add origin https://github.com/SEU-USUARIO/SEU-REPOSITORIO.git
-git push -u origin main
+git add . && git commit -m "Descreva a mudança" && git push
 ```
 
-3. No repositório: **Settings → Pages → Build and deployment → Source: Deploy from a branch**,
-   escolha **Branch: `main`** e pasta **`/ (root)`**, e salve.
-4. Após alguns minutos o site estará em `https://SEU-USUARIO.github.io/SEU-REPOSITORIO/`.
+Em 1 a 2 minutos a mudança aparece em https://leofr007.github.io/.
 
-Todos os caminhos do projeto são relativos, então o site funciona nesse subdiretório.
-Depois de publicado, você pode descomentar `og:url` e `og:image` no `<head>` com as URLs reais.
+## Acessibilidade, desempenho e SEO
 
-## Decisões de acessibilidade e desempenho
-
-- HTML semântico, um único `h1`, link “Pular para o conteúdo”, foco visível e alvos de toque ≥ 44 px.
-- Menu móvel com `aria-expanded`, fechamento por `Esc` (o foco volta ao botão) e ao tocar fora.
-- Sem JavaScript, o menu fica sempre visível e todo o conteúdo textual permanece acessível.
-- Animações só de `opacity`/`translate`, ativadas apenas quando o JavaScript confirma suporte; desligadas com `prefers-reduced-motion`.
-- Fontes do sistema, ícones SVG inline, nenhuma dependência externa além da API opcional do GitHub.
-- Dados vindos da API são inseridos com `textContent`, nunca com `innerHTML`.
-
-## Antes de compartilhar
-
-- [ ] Nome em `index.html` (todas as ocorrências de `Seu Nome`)
-- [ ] Instituição da certificação em Mecânica Automotiva
-- [ ] `CONFIG.github.username`
-- [ ] `CONFIG.contact` (LinkedIn, e-mail, WhatsApp)
-- [ ] Foto em `assets/` + `CONFIG.photo`
-- [ ] Currículo PDF em `assets/` + `CONFIG.resume`
-- [ ] Links de comprovação das certificações (opcional)
-- [ ] Datas dos marcos da formação (opcional)
-- [ ] Projetos: manter como “Ideia de projeto” ou substituir por projetos reais com repositório
+- HTML semântico, um único `h1`, link "Pular para o conteúdo", foco visível e alvos de toque ≥ 44 px.
+- Menu móvel com `aria-expanded`, fechamento por `Esc` e ao tocar fora.
+- Sem JavaScript, o menu fica visível e todo o conteúdo textual permanece acessível.
+- Animações só de `opacity`/`translate`, desligadas com `prefers-reduced-motion`.
+- Fontes do sistema, ícones SVG inline, imagem de projeto com lazy loading e dimensões declaradas.
+- Dados da API inseridos com `textContent`, nunca com `innerHTML`.
+- SEO: título e descrição dedicados, URL canônica, Open Graph com imagem 1200×630 e dados estruturados `schema.org/Person`.
